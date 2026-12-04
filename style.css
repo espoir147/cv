@@ -179,7 +179,6 @@ nav{display:flex; justify-content:space-between; align-items:center; padding:16p
 .project-block{display:grid; grid-template-columns:1fr 1fr; gap:44px; margin-bottom:60px; align-items:center; padding:30px; border-radius:var(--radius);}
 .project-block.reverse{direction:rtl;}
 .project-block.reverse .project-details{direction:ltr;}
-.project-block.no-gallery{grid-template-columns:1fr;}
 .project-gallery{position:relative;}
 .gallery-main{border-radius:var(--radius-sm); overflow:hidden; margin-bottom:12px; cursor:pointer; position:relative; box-shadow:0 20px 40px rgba(0,0,0,.35);}
 .gallery-main::before{content:'🔍 Cliquer pour agrandir'; position:absolute; bottom:10px; right:10px; background:rgba(5,8,16,0.8); color:var(--green); padding:5px 10px; border-radius:6px; font-size:.78rem; opacity:0; transition:var(--transition); z-index:2; font-family:'IBM Plex Mono', monospace;}
