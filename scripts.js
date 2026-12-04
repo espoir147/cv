@@ -159,6 +159,19 @@ const translations = {
         infra_f6: "Administration SSH distante",
         infra_f7: "Sécurité : bannière, logs, port security",
 
+        badge_competition: "Compétition",
+        ccc_title: "Cyber Competition Challenge 2026 — Équipe EQ-19",
+        ccc_desc: "Compétition en équipe, dans le cadre du Cinquantenaire des Transmissions : réponse à un appel d'offres de 4,5 Md FCFA pour le système d'information et l'architecture cybersécurité d'un groupe sur 3 sites, sous la société fictive AllmightCyber Defense SA. Rôle : administration réseaux et cybersécurité, dans une équipe de 4.",
+        ccc_f1: "Architecture physique et logique des 3 sites",
+        ccc_f2: "Architecture cybersécurité et SOC",
+        ccc_f3: "Plan d'adressage privé / public",
+        ccc_f4: "Choix des équipements",
+        ccc_f5: "Plans DRP / BCP / IRP",
+        ccc_f6: "Configurations GNS3 / VMware",
+        ccc_f7: "Tests SI / SOC",
+        ccc_f8: "Gestion de cybercrise",
+        ccc_f9: "Plateforme de sensibilisation et plan de formation",
+
         eyebrow_skills: "// stack.json",
         skills_title2: "Compétences",
         skills_web: "Développement Web & Applications",
@@ -197,6 +210,10 @@ const translations = {
         sk_softtrouble: "Dépannage logiciel",
         sk_periph: "Gestion périphériques",
         sk_networking: "Mise en réseau d'ordinateurs",
+        skill_integrations: "Intégrations",
+        skill_monitoring: "Supervision",
+        skill_deploy: "Déploiement",
+        sk_exports: "Exports PDF / Excel",
 
         eyebrow_parcours: "// traceroute --edu",
         parcours_title2: "Parcours",
@@ -392,6 +409,19 @@ const translations = {
         infra_f6: "Remote SSH administration",
         infra_f7: "Security: banner, logs, port security",
 
+        badge_competition: "Competition",
+        ccc_title: "Cyber Competition Challenge 2026 — Team EQ-19",
+        ccc_desc: "Team competition held as part of the Cinquantenaire des Transmissions: response to a 4.5 billion FCFA tender for the information system and cybersecurity architecture of a group across 3 sites, under the fictional company AllmightCyber Defense SA. Role: network and cybersecurity administration, in a team of 4.",
+        ccc_f1: "Physical and logical architecture of the 3 sites",
+        ccc_f2: "Cybersecurity architecture and SOC",
+        ccc_f3: "Private / public addressing plan",
+        ccc_f4: "Equipment selection",
+        ccc_f5: "DRP / BCP / IRP plans",
+        ccc_f6: "GNS3 / VMware configurations",
+        ccc_f7: "IS / SOC testing",
+        ccc_f8: "Cyber crisis management",
+        ccc_f9: "Awareness platform and training plan",
+
         eyebrow_skills: "// stack.json",
         skills_title2: "Skills",
         skills_web: "Web Development & Applications",
@@ -430,6 +460,10 @@ const translations = {
         sk_softtrouble: "Software troubleshooting",
         sk_periph: "Peripheral management",
         sk_networking: "Computer networking",
+        skill_integrations: "Integrations",
+        skill_monitoring: "Monitoring",
+        skill_deploy: "Deployment",
+        sk_exports: "PDF / Excel exports",
 
         eyebrow_parcours: "// traceroute --edu",
         parcours_title2: "Education",
@@ -548,6 +582,27 @@ document.addEventListener('DOMContentLoaded', function () {
             btn.classList.add('active');
             document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
         });
+    });
+
+    // ==================== IMAGES MANQUANTES (cadre "Capture à venir") ====================
+    function placeholderSrc() {
+        const label = currentLang === 'fr' ? 'Capture à venir' : 'Screenshot coming soon';
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">'
+            + '<rect width="800" height="500" fill="#0A0F1C"/>'
+            + '<rect x="2" y="2" width="796" height="496" fill="none" stroke="#3B8CFF" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 8"/>'
+            + '<text x="400" y="258" text-anchor="middle" fill="#8FA0BE" font-family="monospace" font-size="28">' + label + '</text>'
+            + '</svg>';
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    document.querySelectorAll('.project-gallery img, .network-img img').forEach(img => {
+        const usePlaceholder = () => {
+            if (img.dataset.fallback) return;
+            img.dataset.fallback = '1';
+            img.src = placeholderSrc();
+        };
+        img.addEventListener('error', usePlaceholder);
+        if (img.complete && img.naturalWidth === 0) usePlaceholder();
     });
 
     // ==================== CONTACT FORM ====================
